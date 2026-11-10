@@ -210,6 +210,8 @@ GPS Tracker consists of three main components:
 
 5. Build and run the application on your device
 
+For repeatable iPhone Simulator testing, use the [synthetic GPX route and mock upload mode](phoneClients/ios/QA/README.md).
+
 ## Legacy Components
 
 The following components from previous versions are still available but are not actively maintained:

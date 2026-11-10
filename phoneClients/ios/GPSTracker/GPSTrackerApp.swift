@@ -1,4 +1,5 @@
 
+import Foundation
 import SwiftUI
 import os // Import OSLog
 import UIKit // For appearance customization
@@ -73,11 +74,36 @@ struct GPSTrackerApp: App {
     /// Primary view model that coordinates tracking functionality
     ///
     /// This StateObject is injected into the view hierarchy through the environment
-    @StateObject private var viewModel: TrackingViewModel = TrackingViewModel(
-        locationRepository: Self.locationRepository,
-        settingsRepository: Self.settingsRepository,
-        locationService: Self.locationService
-    )
+    @StateObject private var viewModel = GPSTrackerApp.makeTrackingViewModel()
+
+    private static var routeQAEnabled: Bool {
+        #if DEBUG && targetEnvironment(simulator)
+        ProcessInfo.processInfo.arguments.contains("--qa-gpx")
+        #else
+        false
+        #endif
+    }
+
+    private static func makeTrackingViewModel() -> TrackingViewModel {
+        #if DEBUG && targetEnvironment(simulator)
+        if routeQAEnabled {
+            let settings = MockSettingsRepository()
+            settings.saveUsername("qa-synthetic")
+            settings.saveServerUrl("https://route-qa.invalid")
+            settings.saveTrackInBackground(false)
+            return TrackingViewModel(
+                locationRepository: MockLocationRepository(),
+                settingsRepository: settings,
+                locationService: locationService
+            )
+        }
+        #endif
+        return TrackingViewModel(
+            locationRepository: locationRepository,
+            settingsRepository: settingsRepository,
+            locationService: locationService
+        )
+    }
 
     /// The root scene of the application
     ///
@@ -85,6 +111,15 @@ struct GPSTrackerApp: App {
     var body: some Scene {
         WindowGroup {
             makeContentView()
+                .safeAreaInset(edge: .top) {
+                    if Self.routeQAEnabled {
+                        Text("SIMULATED ROUTE · MOCK UPLOADS")
+                            .font(.caption.bold())
+                            .frame(maxWidth: .infinity)
+                            .padding(8)
+                            .background(.regularMaterial)
+                    }
+                }
                 .onAppear {
                     // Log appearance from the WindowGroup level
                     log("Root WindowGroup appeared.", level: .debug, logger: Self.logger)

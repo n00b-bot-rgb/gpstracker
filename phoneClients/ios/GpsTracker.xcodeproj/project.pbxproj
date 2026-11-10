@@ -24,6 +24,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		CED222A82DAEB6770021195C /* SyntheticWalk.gpx */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = QA/SyntheticWalk.gpx; sourceTree = "<group>"; };
 		CED222752DAEB6760021195C /* GPSTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GPSTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CED222822DAEB6770021195C /* GPSTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GPSTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CED2228C2DAEB6770021195C /* GPSTrackerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GPSTrackerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -91,6 +92,7 @@
 				CED222772DAEB6760021195C /* GPSTracker */,
 				CED222852DAEB6770021195C /* GPSTrackerTests */,
 				CED2228F2DAEB6770021195C /* GPSTrackerUITests */,
+				CED222A82DAEB6770021195C /* SyntheticWalk.gpx */,
 				CED222762DAEB6760021195C /* Products */,
 			);
 			sourceTree = "<group>";
