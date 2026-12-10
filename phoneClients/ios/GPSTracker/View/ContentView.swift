@@ -33,6 +33,8 @@ struct ContentView: View {
     
     /// Controls whether the statistics view is displayed
     @State private var showingStats = false
+
+    @State private var showingPlaceSearch = false
     
     /// The region displayed on the map
     @State private var mapRegion = MKCoordinateRegion(
@@ -76,6 +78,11 @@ struct ContentView: View {
         .sheet(isPresented: $showingStats) {
             StatsView()
                 .environmentObject(viewModel)
+        }
+        .sheet(isPresented: $showingPlaceSearch) {
+            if let token = PlaceSearchView.configuredAccessToken {
+                PlaceSearchView(accessToken: token)
+            }
         }
         .onAppear {
             // Request location permissions when the view appears
@@ -130,6 +137,17 @@ struct ContentView: View {
             }
             
             Spacer()
+
+            if PlaceSearchView.configuredAccessToken != nil {
+                Button {
+                    showingPlaceSearch = true
+                } label: {
+                    Image(systemName: "magnifyingglass")
+                        .font(.title)
+                        .foregroundColor(.white)
+                }
+                .accessibilityLabel("Search places")
+            }
             
             Button(action: {
                 showingStats = true

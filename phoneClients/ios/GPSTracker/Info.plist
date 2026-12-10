@@ -13,6 +13,8 @@
     <string>2.0</string>
     <key>CFBundleShortVersionString</key>
     <string>2.0</string>
+    <key>MBXAccessToken</key>
+    <string>$(MAPBOX_PUBLIC_TOKEN)</string>
     <key>UIRequiredDeviceCapabilities</key>
     <array>
         <string>gps</string>
