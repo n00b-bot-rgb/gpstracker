@@ -80,7 +80,7 @@ class APIService: APIServiceProtocol {
             
             // Execute the request
             return session.dataTaskPublisher(for: request)
-                .tryMap { data, response in
+                .tryMap { [logger] data, response in
                     // Validate HTTP response
                     guard let httpResponse = response as? HTTPURLResponse else {
                         throw APIError.invalidResponse
@@ -101,26 +101,21 @@ class APIService: APIServiceProtocol {
                         return APIResponse(status: "success", message: responseString)
                     }
                 }
-                .catch { error in
+                .mapError { [logger] error -> Error in
                     // Log the error
                     log("API request failed: \(error.localizedDescription)", level: .error, logger: logger)
                     
                     // Transform network errors to APIError
-                    let apiError: Error
                     if let urlError = error as? URLError {
-                        apiError = APIError.networkError(urlError)
-                    } else {
-                        apiError = error
+                        return APIError.networkError(urlError)
                     }
-                    
-                    // Fail the publisher
-                    return Fail(error: apiError).eraseToAnyPublisher()
+                    return error
                 }
                 .eraseToAnyPublisher()
         } catch {
             // Handle JSON encoding errors
             log("Failed to encode parameters: \(error.localizedDescription)", level: .error, logger: logger)
-            return Fail(error: APIError.encodingError(error)).eraseToAnyPublisher()
+            return Fail<APIResponse, Error>(error: APIError.encodingError(error)).eraseToAnyPublisher()
         }
     }
 }

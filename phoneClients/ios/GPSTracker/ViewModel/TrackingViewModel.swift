@@ -407,7 +407,7 @@ class TrackingViewModel: ObservableObject {
                     case .failure(let error):
                         // Update upload status with error
                         self.uploadStatus = .failure(error.localizedDescription, Date())
-                        self.log("Upload failed: \(error.localizedDescription)", level: .error, logger: self.logger)
+                        log("Upload failed: \(error.localizedDescription)", level: .error, logger: self.logger)
                     }
                 },
                 receiveValue: { [weak self] response in
@@ -417,7 +417,7 @@ class TrackingViewModel: ObservableObject {
                     self.uploadStatus = .success(Date())
                     self.uploadedCount += 1
                     
-                    self.log("Upload successful: \(response.status)", logger: self.logger)
+                    log("Upload successful: \(response.status)", logger: self.logger)
                 }
             )
             .store(in: &cancellables)
