@@ -189,7 +189,7 @@ GPS Tracker consists of three main components:
 
 #### Requirements
 
-- Xcode 16.2+
+- Xcode 26+
 - iOS 15.0+
 - Swift 5.8+
 
