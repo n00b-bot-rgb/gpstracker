@@ -69,12 +69,12 @@ class LocationRepository: LocationRepositoryProtocol {
         return apiService.uploadLocation(parameters: parameters)
             .handleEvents(
                 receiveOutput: { [weak self] response in
-                    self?.log("Upload successful: \(response.status)", logger: self?.logger)
+                    guard let self else { return }
+                    log("Upload successful: \(response.status)", logger: self.logger)
                 },
                 receiveCompletion: { [weak self] completion in
-                    if case let .failure(error) = completion {
-                        self?.log("Upload failed: \(error.localizedDescription)", level: .error, logger: self?.logger)
-                    }
+                    guard let self, case let .failure(error) = completion else { return }
+                    log("Upload failed: \(error.localizedDescription)", level: .error, logger: self.logger)
                 }
             )
             .eraseToAnyPublisher()

@@ -189,9 +189,8 @@ GPS Tracker consists of three main components:
 
 #### Requirements
 
-- Xcode 16.2+
-- iOS 15.0+
-- Swift 5.8+
+- Xcode 26+
+- iOS 17.0+
 
 #### Installation
 
@@ -199,7 +198,7 @@ GPS Tracker consists of three main components:
 
 2. Select "Open a project or file"
 
-3. Navigate to `GpsTracker/phoneClients/ios-swift/GPSTracker.xcodeproj`
+3. Navigate to `phoneClients/ios/GpsTracker.xcodeproj`
 
 4. Update the server URL in `APIService.swift`:
    ```swift
@@ -211,6 +210,8 @@ GPS Tracker consists of three main components:
 5. Build and run the application on your device
 
 For repeatable iPhone Simulator testing, use the [synthetic GPX route and mock upload mode](phoneClients/ios/QA/README.md).
+
+To enable place search, set `MAPBOX_PUBLIC_TOKEN` to your public Mapbox token in a local Xcode configuration file. Pass the file to `xcodebuild` with `-xcconfig /path/to/Mapbox.local.xcconfig`, or use it as the target’s base configuration in Xcode. The magnifying-glass button opens a separate search sheet. The sheet sends submitted queries to Mapbox and shows a selected place on a Mapbox map. The app keeps search results in memory and sends only the typed query as search input. [Mapbox access tokens](https://account.mapbox.com/access-tokens/)
 
 ## Legacy Components
 

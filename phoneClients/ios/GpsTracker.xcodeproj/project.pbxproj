@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A2F892559D0B4B8C958DAC14 /* MapboxSearch in Frameworks */ = {isa = PBXBuildFile; productRef = A2F892559D0B4B8C958DAC12 /* MapboxSearch */; };
+		A2F892559D0B4B8C958DAC15 /* MapboxMaps in Frameworks */ = {isa = PBXBuildFile; productRef = A2F892559D0B4B8C958DAC13 /* MapboxMaps */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		CED222832DAEB6770021195C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -66,6 +71,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F892559D0B4B8C958DAC14 /* MapboxSearch in Frameworks */,
+				A2F892559D0B4B8C958DAC15 /* MapboxMaps in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,6 +134,8 @@
 			);
 			name = GPSTracker;
 			packageProductDependencies = (
+				A2F892559D0B4B8C958DAC12 /* MapboxSearch */,
+				A2F892559D0B4B8C958DAC13 /* MapboxMaps */,
 			);
 			productName = GPSTracker;
 			productReference = CED222752DAEB6760021195C /* GPSTracker.app */;
@@ -210,6 +219,10 @@
 			);
 			mainGroup = CED2226C2DAEB6760021195C;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A2F892559D0B4B8C958DAC10 /* XCRemoteSwiftPackageReference "mapbox-search-ios" */,
+				A2F892559D0B4B8C958DAC11 /* XCRemoteSwiftPackageReference "mapbox-maps-ios-binary" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = CED222762DAEB6760021195C /* Products */;
 			projectDirPath = "";
@@ -282,6 +295,38 @@
 			targetProxy = CED2228D2DAEB6770021195C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A2F892559D0B4B8C958DAC10 /* XCRemoteSwiftPackageReference "mapbox-search-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mapbox/mapbox-search-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.36.1;
+			};
+		};
+		A2F892559D0B4B8C958DAC11 /* XCRemoteSwiftPackageReference "mapbox-maps-ios-binary" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mapbox/mapbox-maps-ios-binary.git";
+			requirement = {
+				kind = exactVersion;
+				version = 11.36.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A2F892559D0B4B8C958DAC12 /* MapboxSearch */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A2F892559D0B4B8C958DAC10 /* XCRemoteSwiftPackageReference "mapbox-search-ios" */;
+			productName = MapboxSearch;
+		};
+		A2F892559D0B4B8C958DAC13 /* MapboxMaps */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A2F892559D0B4B8C958DAC11 /* XCRemoteSwiftPackageReference "mapbox-maps-ios-binary" */;
+			productName = MapboxMaps;
+		};
+/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCBuildConfiguration section */
 		CED222942DAEB6770021195C /* Debug */ = {

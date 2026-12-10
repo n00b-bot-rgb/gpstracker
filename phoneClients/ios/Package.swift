@@ -1,4 +1,4 @@
-// swift-tools-version: 5.7
+// swift-tools-version: 5.9
 import PackageDescription
 
 let package = Package(
@@ -13,12 +13,16 @@ let package = Package(
         ),
     ],
     dependencies: [
-        // Add any external SPM dependencies here if needed
+        .package(url: "https://github.com/mapbox/mapbox-search-ios.git", exact: "2.36.1"),
+        .package(url: "https://github.com/mapbox/mapbox-maps-ios-binary.git", exact: "11.36.1"),
     ],
     targets: [
         .target(
             name: "GPSTracker",
-            dependencies: [], // UIKit is implicitly included for iOS targets
+            dependencies: [
+                .product(name: "MapboxSearch", package: "mapbox-search-ios"),
+                .product(name: "MapboxMaps", package: "mapbox-maps-ios-binary"),
+            ],
             path: "GPSTracker" // Ensure this matches the folder containing your source files
         ),
         .testTarget(

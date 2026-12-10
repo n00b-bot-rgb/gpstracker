@@ -24,7 +24,9 @@ import CoreLocation
 /// ### Movement Data
 /// - ``speed``
 /// - ``course``
-struct LocationData {
+struct LocationData: Identifiable {
+    let id = UUID()
+
     /// The geographical coordinates (latitude and longitude)
     let coordinate: CLLocationCoordinate2D
     
